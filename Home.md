@@ -20,7 +20,8 @@ Wordle is a daily word game where players have six attempts to guess a five lett
 
 ### Advanced
 
-- [Statistics](6_Statistics)
-- [Next Game](7_Next)
+- [Next Game](6_Next)
+- [Storage](7_Storage)
+- [Statistics](8_Statistics)
 
 ## [Live Version](https://preface-wordle.netlify.app/)
