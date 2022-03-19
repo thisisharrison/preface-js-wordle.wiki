@@ -21,7 +21,7 @@ Important to know what these data-attributes are and what will they do:
 
 ### Overview
 
-[[/images/class_and_status.gif|class and status]]
+[[/images/class_and_status.png|class and status]]
 
 ### Pop
 
