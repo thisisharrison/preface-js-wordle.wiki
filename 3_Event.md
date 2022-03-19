@@ -55,3 +55,17 @@ We need to do some conditional checks.
 The logic is like this:
 
 [[/images/keyEvent.png|key event logic]]
+
+### Few pointers
+
+Use the TILES string array to find first index that is an empty string. That is the index which we will add the key. `next - 1` would be the key to remove on Delete or Backspace.
+
+**BUT** if there is no empty string (ie. all 30 tiles are filled), `findIndex` returns -1. So set next to `TOTAL_TILES`.
+
+```js
+let next = TILES.findIndex((_) => _ === "");
+
+if (next === -1) {
+    next = TOTAL_TILES;
+}
+```

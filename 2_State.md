@@ -20,6 +20,16 @@ How can we represent state of the game?
 - `ANSWER` = “totem”
 - `WORD_LIST` = [“apple”, “...”, ...]
 - `TILES` = [“h”, “e”, “l”, “l”, “o”, ..., “a”, “p”, “p”, “l”, “e”, “”,  “”, ..., “”]
+- `RATING` =
+
+```js
+{
+    absent: 0,
+    present: 1,
+    correct: 2,
+}
+```
+
 - `STATE` =
 
 ```js
