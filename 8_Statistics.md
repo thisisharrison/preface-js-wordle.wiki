@@ -38,7 +38,7 @@ function updateStats() {
         prevStats.winPercentage = Math.round((prevStats.gamesWon / prevStats.gamesPlayed) * 100);
         prevStats.guesses = { ...prevStats.guesses, [STATE.attempt_index + 1]: newGuessCount };
         prevStats.currentStreak += 1;
-        prevStats.maxStreak = Math.max(prevStats.maxStreak, prevStats.currentStreak);
+        prevStats.maxStreak += 1;
         prevStats.averageGuesses =
             Object.keys(prevStats.guesses).reduce((acc, cur) => {
                 if (cur === "fail") return acc;
@@ -48,8 +48,32 @@ function updateStats() {
         prevStats.guesses = { ...prevStats.guesses, fail: ++prevStats.guesses.fail };
         prevStats.currentStreak = 0;
         prevStats.winPercentage = Math.round((prevStats.gamesWon / prevStats.gamesPlayed) * 100);
+        prevStats.maxStreak = 0;
     }
     saveToStorage("@@@PREFACE_WORDLE_STATS", prevStats);
     updateStatModal(prevStats);
 }
+```
+
+### Caveat
+
+Max streak is tricky. Aside from resetting to 0 when game is lost we can should set it to 0 when previous game is neither today nor yesterday - ie. user skipped a day.
+
+```ts
+function isYesterday(timestamp: Date) {
+    const today = new Date();
+    const yesterday = new Date();
+    yesterday.setDate(today.getDate() - 1);
+    const check = new Date(timestamp);
+    return yesterday.toDateString() === check.toDateString();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const prevStats = loadFromStorage("@@@PREFACE_WORDLE_STATS", initialStats);
+    const prevGame = loadFromStorage("@@@PREFACE_WORDLE_GAME", initialState);
+    const neitherTodayNorYesterday = !(isYesterday(prevGame.timestamp) || isToday(prevGame.timestamp));
+    if (neitherTodayNorYesterday) {
+        prevStats.maxStreak = 0;
+        saveToStorage("@@@PREFACE_WORDLE_STATS", prevStats);
+    }
 ```
