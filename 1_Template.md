@@ -6,6 +6,8 @@ As the HTML and CSS file will show, we will use a mix of `class` and `data-attri
 
 Important to know what these data-attributes are and what will they do:
 
+Student could change the HTML and see what the animation, status looks like.
+
 - `data-key`: The buttons on the keyboard. We can get the letter being pressed.
 - `data-status`:
   - `empty`: Empty tile
@@ -19,9 +21,13 @@ Important to know what these data-attributes are and what will they do:
   - `shake`: When word does not exist
   - `bounce`: When word is correct
 
-### Overview
+### Tiles
 
 [[/images/class_and_status.png|class and status]]
+
+### Keyboard
+
+[[/images/keyboard.png|keyboard]]
 
 ### Pop
 
