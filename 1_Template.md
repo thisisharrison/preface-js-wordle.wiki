@@ -1,5 +1,7 @@
 # Template
 
+## Important things about the template
+
 As the HTML and CSS file will show, we will use a mix of `class` and `data-attributes` for our styling and animation.
 
 Important to know what these data-attributes are and what will they do:
@@ -16,6 +18,26 @@ Important to know what these data-attributes are and what will they do:
   - `flip`: When evaluating a word
   - `shake`: When word does not exist
   - `bounce`: When word is correct
+
+### Overview
+
+[[/images/class_and_status.gif|class and status]]
+
+### Pop
+
+[[/images/pop.gif|pop]]
+
+### Flip
+
+[[/images/flip.gif|flip]]
+
+### Bounce
+
+[[/images/bounce.gif|bounce]]
+
+### Shake
+
+[[/images/shake.gif|shake]]
 
 ## Beginners
 
