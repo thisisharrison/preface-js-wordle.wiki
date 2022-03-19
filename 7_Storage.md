@@ -32,6 +32,9 @@ function loadFromStorage(key: string, initialItem: State | Statistic, shouldRend
         // only return it if the function we passed is true
     } else if (shouldRender(parsedItem)) {
         return parsedItem;
+    } else {
+        // return initial state if game is not longer valid
+        return initialItem
     }
 }
 ```
